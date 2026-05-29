@@ -653,6 +653,10 @@ if uploaded_file is not None:
     with st.spinner("Ingesting and analyzing transactions..."):
         data = pd.read_csv(uploaded_file)
 
+    # Optimize large datasets for Streamlit Cloud performance
+    if len(data) > 120000:
+        data = data.sample(120000, random_state=42)
+
     if "Class" in data.columns:
         data = data.drop("Class", axis=1)
 
